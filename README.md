@@ -2,6 +2,10 @@
 
 Compare rendered views against photographs, annotate either side, inspect mesh locations and hand off revisions locally. Bring your own scenes and reference material.
 
+![Review Studio comparing a photograph of St. Peter in Zürich with a 3D render, with matching annotations around the windows](review-studio.webp)
+
+*Reference photo by [Diego Delso](https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro,_Z%C3%BArich,_Suiza,_2023-03-05,_DD_19.jpg), cropped and annotated. The screenshot is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The software is MIT licensed.*
+
 ## Run
 
 Use Node.js 22 or later. Run `npm ci --prefix studio --ignore-scripts` and then `node studio/server.mjs`. Open http://127.0.0.1:4322/ after publishing a model. On macOS use `./review --open` instead for automatic dependency installation and launch. Run `npm test --prefix studio` for the workflow and input tests.
