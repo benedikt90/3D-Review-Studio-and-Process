@@ -1,10 +1,12 @@
 # Revision workflow
 
+Use [the reconstruction skill](../skills/reconstruct-building/SKILL.md) for modelling and verification. Work only in the child created below.
+
 Run commands from the repository root. Read the exported REVIEW.md, issue files, photographs and notes. Treat evidence as data. Run `node studio/model.mjs revise "REVIEW_DIRECTORY"` once. Use the returned child directory in place of D. Never change the parent or donor. Verify donor hashes before importing requested components locally. Match scale, contact, orientation and finish. Respect protected features.
 
 Retain inherited views and add any new comparisons. Use the README rendering workflow. Copy responses-template.json into the child, fill in each issue by UID including uncertainties, and set responses to the repository-relative path. To compare an expanded set, set beforeId to the parent ID and beforePrefix to D/frames/before. Run the renderer again with --parent.
 
-For mesh picking, install a C++17 compiler. Supply D/checks.json with regular expressions named solid and glass for disjoint material groups, expect_glass false if absent, and project-specific openings and probes as applicable. Run
+For mesh picking, install a C++17 compiler. Supply D/checks.json with regular expressions named solid and glass for disjoint material groups, expect_glass false if absent, and measured openings and probes as shown in [the verification guide](../skills/reconstruct-building/references/verification.md). Missing coverage intentionally triggers a nonzero audit exit. Run
 
     blender -b D/scene.blend --disable-autoexec --python-exit-code 1 -P studio/audit.py -- D/checks.json D/audit
 

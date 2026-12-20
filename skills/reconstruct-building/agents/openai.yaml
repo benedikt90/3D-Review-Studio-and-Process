@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruct a Building"
+  short_description: "Build and verify a 1:1 exterior from survey data and photos"
+  default_prompt: "Use $reconstruct-building to recreate this building in Blender from open data and dated photos, then compare the saved model with the references."

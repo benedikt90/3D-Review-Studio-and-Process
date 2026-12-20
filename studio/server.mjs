@@ -55,7 +55,7 @@ function finish(job){
  write(folder+'/cameras.json',json(info.views.map(({id,source,pad,credit})=>({id,camera:revision.cameras[id],source,pad,credit}))))
  write(folder+'/REVIEW.md',md);write(folder+'/overview.html',html)
  fs.renameSync(folder,dst)
- return {path:dst,relativePath:dst,prompt:'Read studio/REVISION.md and '+dst+'/REVIEW.md. Run node studio/model.mjs revise "'+dst+'" to branch from '+info.key+'. Apply all issues and donor instructions only to the new copy. Render, audit and publish the child with node studio/model.mjs publish <folder>. Return the child ID and issue responses.'}
+ return {path:dst,relativePath:dst,prompt:'Use skills/reconstruct-building/SKILL.md for the modelling work. Read studio/REVISION.md and '+dst+'/REVIEW.md. Run node studio/model.mjs revise "'+dst+'" to branch from '+info.key+'. Apply all issues and donor instructions only to the new copy. Render, audit and publish the child with node studio/model.mjs publish <folder>. Return the child ID and issue responses.'}
 }
 const types={'.png':'image/png','.jpg':'image/jpeg','.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'}
 const files=new Map(['index.html','style.css','app.js','space.js','orbit.js','export.js'].map(f=>['/'+f,'studio/web/'+f]))

@@ -1,21 +1,55 @@
-# Review Studio
+# 3D Modeling Process
 
-Compare rendered views against photographs, annotate either side, inspect mesh locations and hand off revisions locally. Bring your own scenes and reference material.
+Reconstruct a real building in Blender, compare it with the photographs that informed it, and turn marked-up feedback into a new editable version.
+
+The [reconstruction skill](skills/reconstruct-building/SKILL.md) guides a coding agent through research, measurement, modelling and verification. **Review Studio** lets you inspect the results and decide what to refine. The agent runs separately. Studio never sends your files to an AI service.
 
 ![Review Studio comparing a photograph of St. Peter in Zürich with a 3D render, with matching annotations around the windows](review-studio.webp)
 
 *Reference photo by [Diego Delso](https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro,_Z%C3%BArich,_Suiza,_2023-03-05,_DD_19.jpg), cropped and annotated. The screenshot is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The software is MIT licensed.*
 
-## Run
+## Build your first model
 
-Use Node.js 22 or later. Run `npm ci --prefix studio --ignore-scripts` and then `node studio/server.mjs`. Open http://127.0.0.1:4322/ after publishing a model. On macOS use `./review --open` instead for automatic dependency installation and launch. Run `npm test --prefix studio` for the workflow and input tests.
+Use a coding agent that can read this checkout, run shell commands and operate Blender. Give it web access for research or supply your own survey data and photographs. The repository contains the workflow and tools. You provide the subject.
 
-## First scene
+### 1. Prepare the workspace
+
+From the repository root, use Node.js 22 or later, Python 3, Blender with its Python environment, and a C++17 compiler for the mesh audit. Make the Blender executable available as `blender` or tell the agent its path. On macOS or Linux run
+
+```sh
+npm ci --prefix studio --ignore-scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy opencv-python
+```
+
+### 2. Give the agent a building
+
+Open this repository in your agent and paste the prompt below. Replace the example with a building and location. Pointing directly to the file works without installing the skill globally.
+
+> Read skills/reconstruct-building/SKILL.md and follow its linked guides. Recreate St. Peter in Zürich, Switzerland, as a complete present-day exterior at 1:1 scale. Create a new Review Studio workspace using the README. Collect dated references and survey measurements, register the cameras, and check the silhouette before detailing. Model the geometry and procedural materials in Blender. Save the editable scene, render each reference view with matched lighting, audit the saved model and publish locally. Return the Studio key and list anything you could not verify.
+
+The agent should compare [survey sources](skills/reconstruct-building/references/survey.md), [align photographs](skills/reconstruct-building/references/evidence.md), [build from large forms to fine details](skills/reconstruct-building/references/construction.md) and [check the result](skills/reconstruct-building/references/verification.md). Local publication makes the model selectable in Studio. It does not upload it to GitHub.
+
+### 3. Review the result
+
+Run `node studio/server.mjs` and open [Review Studio](http://127.0.0.1:4322/). On macOS you can also use `./review --open`. Select the published model and a viewpoint.
+
+Press **N** and circle a discrepancy on the render. If the photograph differs in perspective, move the corresponding mark independently. Describe the change in observable terms, for example “The two round windows should sit closer to the wall. Reduce the projecting stone surrounds.” Attach close-ups as evidence. Use **Borrow** only when you want to transfer a component or finish from another model.
+
+### 4. Turn feedback into another version
+
+Choose **Finish review**, copy the generated prompt and paste it into an agent with access to this same checkout. The prompt points to the skill, the [revision workflow](studio/REVISION.md) and the exported review. The agent branches from the reviewed scene, addresses the issues, renders the same views and publishes a child. Select the child in Studio, compare it with its parent and repeat. You can branch from an earlier version at any time.
+
+## How the skill hands a model to Studio
+
+These are the steps the agent performs. Use them directly to bring an existing scene into the workflow.
 
 Run all commands from the repository root. Create a workspace with `node studio/model.mjs new example "Example" "First build"`. The printed directory is called D below. Use the actual directory in each command.
 
 1. Save a trusted Blender scene as D/scene.blend. Use metres, world-space coordinates and a camera aligned to your own photo. Put your photo in D.
 2. Edit D/work.json. Set coverage to complete, detail or unverified. Add an entry to plates for each view. Provide a unique simple id, title, photo path relative to the repository root, credit, note, aspect (height divided by width), pad (normally 1) and camera. Camera fields are w and h in pixels, principal point cx and cy, focal length f in pixels and M, a nested 4 by 4 row-major Blender camera-to-world matrix. For orthographic projections set ortho true and f to pixels per metre.
+   For a perspective fit from `skills/reconstruct-building/scripts/register.py`, use `blender_matrix_world` as M. Take f, cx and cy from the input intrinsics and w and h from the same undistorted image. A plane homography alone cannot supply a 3D camera.
 3. Render with `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P studio/render-plates.py -- D` or provide PNGs named D/frames/model-ID.png matching each camera.
 4. For spatial picking run the mesh audit described in studio/REVISION.md. Publish with `node studio/model.mjs publish D` and reload Studio.
 5. Press N to annotate. Finish review writes a local review folder. Follow studio/REVISION.md for the next iteration.

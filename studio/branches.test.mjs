@@ -53,6 +53,8 @@ test('live publication, isolated drafts, transfers, siblings and grandchildren',
   const {job}=await request('/start',a,{run:issues[0].run,issues})
   for(const name of ['reference','model','annotated','context','donor','donor-clean'])await request('/image?job='+job+'&id=001&name='+name,a,png)
   const result=await request('/finish',a,{job})
+  assert.ok(result.prompt.includes("skills/reconstruct-building/SKILL.md"))
+  assert.ok(fs.existsSync("skills/reconstruct-building/SKILL.md"))
   assert.match(fs.readFileSync(result.path+'/REVIEW.md','utf8'),/Geometry only/)
   const dir=result.path+'/issues/001/'
   assert.deepEqual(fs.readFileSync(dir+'extra-reference-1.png'),png)

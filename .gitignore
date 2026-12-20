@@ -17,3 +17,13 @@
 !/studio/web/style.css
 !/LICENSE
 !/review-studio.webp
+!/skills/
+!/skills/reconstruct-building/
+!/skills/reconstruct-building/SKILL.md
+!/skills/reconstruct-building/agents/
+!/skills/reconstruct-building/agents/openai.yaml
+!/skills/reconstruct-building/references/
+!/skills/reconstruct-building/references/*.md
+!/skills/reconstruct-building/scripts/
+!/skills/reconstruct-building/scripts/*.py
+!/skills/reconstruct-building/scripts/mesh.cpp
