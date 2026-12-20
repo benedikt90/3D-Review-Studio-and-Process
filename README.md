@@ -8,6 +8,27 @@ The [reconstruction skill](skills/reconstruct-building/SKILL.md) guides a coding
 
 *Reference photo by [Diego Delso](https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro,_Z%C3%BArich,_Suiza,_2023-03-05,_DD_19.jpg), cropped and annotated. The screenshot is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The software is MIT licensed.*
 
+## How the review loop works
+
+```mermaid
+flowchart TD
+    A["You choose a building"] --> B["Agent gathers survey data and photos<br/>and aligns the cameras"]
+    B --> C["Agent builds the exterior in Blender<br/>from the silhouette to fine details"]
+    C --> D["Render each view with matched lighting<br/>and audit the saved geometry"]
+    D --> E{"Checks pass?"}
+    E -->|No| F["Agent fixes the working copy"]
+    F --> D
+    E -->|Yes| G["Publish locally to Review Studio"]
+    G --> H{"You compare the renders with the photos<br/>and the previous version, if any"}
+    H -->|Satisfied| I["Keep this version"]
+    H -->|Changes needed| J["Mark issues and optionally attach photos<br/>or select parts to borrow"]
+    J --> K["Click Finish review and paste<br/>the generated prompt into the agent"]
+    K --> L["Agent copies the reviewed version<br/>and applies feedback to the new copy"]
+    L --> D
+```
+
+Each revision keeps its parent intact. To try a different approach, select an earlier version in Studio and start a new review from there.
+
 ## Build your first model
 
 Use a coding agent that can read this checkout, run shell commands and operate Blender. Give it web access for research or supply your own survey data and photographs. The repository contains the workflow and tools. You provide the subject.
