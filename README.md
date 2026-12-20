@@ -1,8 +1,10 @@
-# 3D Modeling Process
+# 3D Building Reconstruction: Blender Workflow, AI Skill & Review Studio
 
-Reconstruct a real building in Blender, compare it with the photographs that informed it, and turn marked-up feedback into a new editable version.
+Turn real-world photos and survey data into an editable, life-size Blender model. Compare each render with its reference, mark what needs fixing, and give your AI agent the feedback for the next revision.
 
-The [reconstruction skill](skills/reconstruct-building/SKILL.md) guides a coding agent through research, measurement, modelling and verification. **Review Studio** lets you inspect the results and decide what to refine. The agent runs separately. Studio never sends your files to an AI service.
+- **[Modelling workflow](#how-the-review-loop-works)** — Start with measured building proportions, then refine openings, ornaments, materials and lighting.
+- **[AI reconstruction skill](skills/reconstruct-building/SKILL.md)** — Give a coding agent a building name and location. The skill guides it through research, camera alignment, Blender modelling and geometry checks.
+- **[Review Studio](#3-review-the-result)** — Inspect photos and renders side by side in a local web app, annotate differences and generate a revision prompt. Every previous version stays available.
 
 ![Review Studio comparing a photograph of St. Peter in Zürich with a 3D render, with matching annotations around the windows](review-studio.webp)
 
