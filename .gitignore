@@ -1,0 +1,17 @@
+# Default deny. Only release sources may be staged normally.
+*
+!/.gitignore
+!/README.md
+!/Review-Studio.command
+!/review
+!/studio/
+!/studio/*.mjs
+!/studio/*.py
+!/studio/mesh.cpp
+!/studio/REVISION.md
+!/studio/package.json
+!/studio/package-lock.json
+!/studio/web/
+!/studio/web/*.js
+!/studio/web/index.html
+!/studio/web/style.css

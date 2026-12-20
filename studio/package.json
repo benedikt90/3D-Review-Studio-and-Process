@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test branches.test.mjs input.test.mjs"
+  }
+}

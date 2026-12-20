@@ -1,0 +1,17 @@
+#!/bin/zsh
+# Start in the foreground.
+set -eu
+cd "${0:A:h}/studio"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+url="http://127.0.0.1:4322"
+ready() { curl --max-time 3 -fs "$url/catalog" | grep -q '^\['; }
+if ready; then echo "Port already occupied. Check the existing server before continuing."; exit 1; fi
+if ! command -v node >/dev/null; then echo "Install Node.js 22 or newer to run Review Studio."; exit 1; fi
+if [[ ! -f node_modules/three/build/three.module.js ]]; then npm ci --omit=dev --ignore-scripts --no-audit --no-fund; fi
+if [[ "${1:-}" == --open ]]; then
+  (for retry in {1..40}; do
+    if ready; then open "$url"; break; fi
+    sleep .25
+  done) &
+fi
+exec node server.mjs

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Studio</title><link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script></head><body>
+<header><div class="logo"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9 15 2 28 9v14l-13 7-13-7zM2 9l13 7 13-7M15 16v14M8.5 5.5l13 7v14M8.5 26.5v-14l13-7"/></svg>Review Studio</div><span class="divider"></span><select id="library" aria-label="Review target"></select><strong id="title"></strong><div class="flex"></div><span id="save">Local draft</span><button id="undo" title="Undo (⌘Z)">↶</button><button id="redo" title="Redo (⇧⌘Z)">↷</button><button id="clear" title="Start a separate round after export">New round</button><button id="help">?</button><button class="primary" id="finish">Finish review ↗</button></header>
+<main><article>
+<nav><div class="group" id="tools"></div><span class="divider"></span><button id="minus">−</button><button id="zoom">Fit</button><button id="plus">+</button><div class="flex"></div><select id="mode"><option>Side by side</option><option>Three-way</option><option>Wipe</option><option>Photo blend</option><option>Changes</option><option>Depth ties</option><option>Detached</option></select><button id="orbit">◇ Explore 3D</button><button id="expand" title="Fullscreen">⛶</button></nav>
+<div id="panels">
+<section><div class="bar"><b>Reference</b><span class="flex"></span><button id="sources">Sources</button><button id="original">Full photo ↗</button></div><canvas id="photo"></canvas></section>
+<section id="oldpanel" hidden><div class="bar"><b>Before</b></div><canvas id="old"></canvas></section>
+<section><div class="bar"><b id="caption">Model</b><span class="flex"></span><select id="run"></select></div><canvas id="model"></canvas></section></div>
+<div id="sub"><b id="change" hidden></b><span id="credit"></span><span class="flex"></span><label id="baseline" hidden>Before <select id="before"></select></label><input id="slider" type="range" value="50" hidden><button id="marks">Hide marks</button></div>
+<div class="strip"><div class="scope"><small id="coverage"></small>
+<select id="scope" aria-label="Filter viewpoints"><option value="all">All views</option><option value="changed">Changed views</option></select></div><div id="film"></div></div></article>
+<aside><div class="row"><h2>Review</h2><span id="count"></span><div class="flex"></div><button id="new" title="New review item (N or ⌘/Ctrl + Enter)" aria-keyshortcuts="n Meta+Enter Control+Enter">＋ New <kbd>N</kbd></button></div>
+<div id="editor">
+<div class="row"><b id="heading">Next mark</b><div class="flex"></div><button id="remove" hidden>Delete</button></div>
+<label>Issue type<select id="category"></select></label><div class="row"><label>Priority<select id="priority"><option>Normal</option><option>High</option><option>Low</option></select></label><label>Status<select id="status"><option>Open</option><option>Partial</option><option>Ready for review</option><option>Accepted</option><option>Regression</option></select></label></div>
+<label>Review note<textarea rows="3" id="comment" placeholder="What should change here?"></textarea></label>
+<div class="row"><button id="link">Link another mark</button><button id="keep">✓ Preserve</button></div><button id="references" disabled>＋ Add reference photos</button><button id="donate" disabled>＋ Borrow a component or finish</button><small id="pairHint" style="margin-top:9px;line-height:1.45" hidden></small><div id="detail"></div></div>
+<div class="row"><b>All viewpoints</b><div class="flex"></div><select id="filter"><option>All issues</option><option>Unresolved</option><option>This view</option><option>Preserved</option></select></div><div id="list"></div>
+</aside></main>
+<dialog id="modal"><form method="dialog"><button id="close">Close ×</button></form><div id="content"></div></dialog>
+<dialog id="live"><div class="row"><b>Spatial preview · simplified finishes</b><span class="flex"></span>Drag to orbit · scroll to zoom · right drag to pan<button id="home">Reset</button><button id="snap" class="primary">Capture & annotate</button><button id="exit">Close ×</button></div><div id="stage">Loading geometry…</div></dialog>
+<div id="toast" hidden></div>
+<script type="module" src="/app.js"></script></body></html>
