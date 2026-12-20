@@ -19,3 +19,7 @@ Run all commands from the repository root. Create a workspace with `node studio/
 ## Privacy
 
 Only open trusted local workspaces. Keep the server on loopback. No account or remote upload is needed. Dependency installation contacts the package registry. Models, reviews, annotations, audit files, exports and prompts can reveal sensitive data. Keep them private. Distribute only audited Git archives. Never upload a working directory or its Git internals.
+
+## License
+
+[MIT](LICENSE) © 2026 Benedikt · [bentr.de](https://bentr.de)
