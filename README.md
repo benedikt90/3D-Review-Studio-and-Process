@@ -3,7 +3,7 @@
 Turn real-world photos and survey data into an editable, life-size Blender model. Compare each render with its reference, mark what needs fixing, and give your AI agent the feedback for the next revision.
 
 - **[Modelling workflow](#how-the-review-loop-works)** — Start with measured building proportions, then refine openings, ornaments, materials and lighting.
-- **[AI reconstruction skill](skills/reconstruct-building/SKILL.md)** — Give a coding agent a building name and location. The skill guides it through research, camera alignment, Blender modelling and geometry checks.
+- **[AI reconstruction skill v5](skills/reconstruct-building/SKILL.md)** — Give a coding agent a building name and location. The skill guides it through research, camera alignment, Blender modelling and geometry checks.
 - **[Review Studio](#3-review-the-result)** — Inspect photos and renders side by side in a local web app, annotate differences and generate a revision prompt. Every previous version stays available.
 
 ![Review Studio comparing a photograph of St. Peter in Zürich with a 3D render, with matching annotations around the windows](review-studio.webp)
@@ -43,16 +43,27 @@ From the repository root, use Node.js 22 or later, Python 3, Blender with its Py
 npm ci --prefix studio --ignore-scripts
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy opencv-python
+python -m pip install numpy opencv-python shapely mapbox-earcut fonttools scikit-image matplotlib pyproj requests
 ```
+
+Use a Python version matching Blender’s embedded Python when sharing compiled dependencies. Run the v5 self-test before starting a build. From the activated environment on macOS or Linux, run
+
+```sh
+export SKILL_DEPS="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python-expr "import os, sys; sys.path.append(os.environ['SKILL_DEPS'])" \
+  -P skills/reconstruct-building/scripts/selftest.py
+```
+
+Look for **All checks passed**. If the text test is skipped, append `-- /path/to/font.ttf` with an installed font. Use the same Python path when running the modelling helpers in Blender.
 
 ### 2. Give the agent a building
 
 Open this repository in your agent and paste the prompt below. Replace the example with a building and location. Pointing directly to the file works without installing the skill globally.
 
-> Read skills/reconstruct-building/SKILL.md and follow its linked guides. Recreate St. Peter in Zürich, Switzerland, as a complete present-day exterior at 1:1 scale. Create a new Review Studio workspace using the README. Collect dated references and survey measurements, register the cameras, and check the silhouette before detailing. Model the geometry and procedural materials in Blender. Save the editable scene, render each reference view with matched lighting, audit the saved model and publish locally. Return the Studio key and list anything you could not verify.
+> Read AGENTS.md and the v5 workflow in skills/reconstruct-building/SKILL.md. Follow its linked guides. Recreate St. Peter in Zürich, Switzerland, as a complete present-day exterior at 1:1 scale. Create a new Review Studio workspace using the README. Collect dated references and survey measurements, register the cameras, and check the silhouette before detailing. Model the geometry and procedural materials in Blender. Save the editable scene, render each reference view with matched lighting, audit the saved model and publish locally. Return the Studio key and list anything you could not verify.
 
-The agent should compare [survey sources](skills/reconstruct-building/references/survey.md), [align photographs](skills/reconstruct-building/references/evidence.md), [build from large forms to fine details](skills/reconstruct-building/references/construction.md) and [check the result](skills/reconstruct-building/references/verification.md). Local publication makes the model selectable in Studio. It does not upload it to GitHub.
+The agent should compare [survey sources](skills/reconstruct-building/references/evidence.md#choose-the-survey), [align photographs](skills/reconstruct-building/references/evidence.md), [build from large forms to fine details](skills/reconstruct-building/references/construction.md) and [check the result](skills/reconstruct-building/references/verification.md). Local publication makes the model selectable in Studio. It does not upload it to GitHub.
 
 ### 3. Review the result
 

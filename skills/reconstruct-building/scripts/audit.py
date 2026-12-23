@@ -30,7 +30,7 @@ def export(path, cfg):
                 if not mesh.loop_triangles: continue
                 vertices=np.empty((len(mesh.vertices),3),np.float32)
                 mesh.vertices.foreach_get("co",vertices.ravel())
-                M=np.array(rotate @ inst.matrix_world)
+                M=np.array(rotate@inst.matrix_world)
                 vertices=np.ascontiguousarray((vertices@M[:3,:3].T+M[:3,3])*factor,dtype='=f4')
                 if not np.isfinite(vertices).all(): raise ValueError("Nonfinite coordinates")
                 if np.max(np.abs(vertices))>5000: raise ValueError("Use a nearby local origin in metres")

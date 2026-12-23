@@ -158,7 +158,7 @@ void check(int i,int id){
    if(abs((a.p(0)-b.p(0)).dot(a.n))>eps)continue;
    double v=overlap(a,b);
    if(v>1e-8){
-
+    
     co++;total+=v;join(a.i[0],b.i[0]);
     if(v>1e-8)pairs<<a.o<<" "<<a.f<<" "<<a.m<<" "<<b.o<<" "<<b.f<<" "<<b.m<<" "<<v<<" "<<cosab<<" "<<(a.p(0)+a.p(1)+a.p(2))*(1./3)<<"\n";
     continue;

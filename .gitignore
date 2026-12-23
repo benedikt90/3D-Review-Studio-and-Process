@@ -27,3 +27,4 @@
 !/skills/reconstruct-building/scripts/
 !/skills/reconstruct-building/scripts/*.py
 !/skills/reconstruct-building/scripts/mesh.cpp
+!/AGENTS.md

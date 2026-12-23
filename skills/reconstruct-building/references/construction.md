@@ -11,6 +11,25 @@ Start with editable volumes and work in one local coordinate frame. Give every a
 - **Profiles.** Sweep measured cross-sections along archivolts, drip moulds and ledges. Mitre turns and close terminal ends. Check all four faces of a tower cap. Evaluate spouts, finials, seams and pin supports from above and below. A clock may deform the silhouette of the copper behind it. Trace that curved shoulder separately from the round dial.
 - **Street furnishings.** Count lamps, posts, chains, brackets, plaques, grilles, handrails and flagpoles. Anchor each to a plinth, masonry, bracket or grade. Include supports and sockets. Compare both sides for flags and fittings. Distinguish a permanent pole from the flag flown on one day.
 
+## Joints between walls
+
+Most visible holes appear where two correct walls meet. Decide the condition of every wall end before building it.
+
+- **Outside corner.** Stones from both sides meet on a mitre or interlock. Neither side's bed may enter the other.
+- **Inside corner.** The backing of one wall runs on behind the other. If both stop at the corner line, a slit remains that a frontal view hides.
+- **Same plane.** Two parts of one wall continue without a joint or overlap.
+- **Doors.** Plinths and base mouldings stop at the opening and return into it. Add the threshold and the jamb below the plinth line.
+- **Undersides.** Carry each cornice profile back to the wall, or the soffit is open from below.
+- **Ground.** Take plinths and terraces below the lowest grade beside them.
+
+Shoot 45 degree rays into each inside corner along its height. All must stop at the surface.
+
+Two faces in exactly the same plane turn black or flicker. Offset the hidden one by a few millimetres, or remove it.
+
+## Repeats and mirrored halves
+
+Generate repeated parts from one definition and the schedule. Mirroring also mirrors text, heraldry, turned heads and raised arms. Place those outside the mirrored part, or flip them back, and read every inscription in a close render. Fit long words inside their panel with a margin. Give paired statues and portraits their own pose, name and attributes from the photographs.
+
 ## When a photograph is about one feature
 
 1. Mark a crop with padding and a full-frame locator. Record extrema, inflections, holes, axes, seams, colour boundaries, overlaps and distinctive irregularities in source pixels. Trace left and right contours separately. Use the negative spaces to check shape. Retain the raw points.
@@ -20,6 +39,12 @@ Start with editable volumes and work in one local coordinate frame. Give every a
 5. For capitals, statues and reliefs start with the silhouette, pose, proportions, undercuts and attachment. Sculpt identifiable anatomy, drapery, edge profiles, carving motifs and tool marks from complementary views. Distinguish pigment and dark inlay from depth. Keep each distinct bronze panel unique. An intensity-to-height conversion alone cannot establish relief. Check glass outlines, leadwork and painted black, gold or coloured bands separately.
 6. Close the feature only after an enlarged comparison, a physical check appropriate to the shape and review of its neighbours. Preserve unresolved areas in the coverage record.
 
+## Sculpture
+
+Work in this order: height against a surveyed neighbour, footprint and distance from the edge, pose from two directions, silhouette, large folds and hair masses, then faces and fingers. A group seen from below hides its base, so take its position from a distant or raised view.
+
+Smooth unions of simple solids, meshed as one surface, read as carving far better than stacked primitives. `scripts/figures.py` does this. Make feathers, leaves and petals overlap along their whole length and check them against the sky. Sit each figure into its plinth. Generic heads are not portraits, so say so.
+
 ## Avoid the miniature effect
 
 - Make a material inventory by component and exposure. Infer substrate, finish and age from several lighting conditions. Separate sun, sky, white balance, wetness, grime and patina from pigment. Do not sample colours directly into maps. Compare neutral reference swatches and renders under fixed exposure.
@@ -27,3 +52,13 @@ Start with editable volumes and work in one local coordinate frame. Give every a
 - Keep three scales distinct. Use geometry for joints, chipped edges, tool cuts visible in silhouette and shadow-producing details. Derive stable per-piece seeds from a feature ID and course or fabrication index. Apply one variation around all faces of a block. Add metre-scale moisture and exposure gradients, gravity-aligned streaks below drips and millimetre-scale pores, grain and tool marks. Drive roughness separately where justified. Avoid uniform dirt and identical noise across materials.
 - Vary course dimensions, stone tint, weathering, bevel wear and installation offsets only within evidenced construction tolerances. On rough masonry a few centimetres may be visible. Never jitter everything by 1–4 cm. Protect surveyed datums, shared corners, lettering, pane seats, supports, drainage and clearances. Save deterministic seeds.
 - Inspect a neutral clay render, a diffuse daylight material render and a grazing-light render. Test both bright and shadowed areas, a moving eye-level camera and roof height. Check natural shadow scale, edge highlights and the distance at which detail disappears. Disable heavy depth of field, bloom and stylisation for comparisons. Recheck after export because volatile shader nodes, normals, clipping and level-of-detail transitions can change.
+- Put relief where light finds it. Quarry-faced stone, joints, slates, leaves and flutes in real geometry carry a façade at street distance. Keep only grain in the shader. Match the strength of joint shadows and piece-to-piece contrast to the photograph at the same size. Both are easily overdone.
+- Set exposure and sky before judging colour. Compare one sunlit and one shaded patch of the same finish.
+
+### Wear
+
+Save a control with all wear disabled. Compare control, finished render and photograph for the few finishes that dominate the view, and for each finish seen close up. Record what the photograph shows, where, how strongly, and whether the render reaches it. Outdoor sculpture and ledges usually carry much more staining than a first pass gives them. Finishes without a usable photograph are inferred. List them in one line.
+
+## Optional kits
+
+`scripts/kit.py` builds coursed stone with openings, mitred mouldings, columns, leafed capitals, balustrades, joinery and incised letters. Its `schedule()` gives the audit its opening tests and `to_scene()` welds and cleans the parts. `scripts/materials.py` gives stone, paint, metal and glass one `Wear` control. Read each file's header. The profiles are examples from a classical façade. Replace them with traced ones, and write your own parts when the building speaks another language. Never bend the evidence to fit the kit.

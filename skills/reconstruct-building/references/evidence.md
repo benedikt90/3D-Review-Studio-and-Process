@@ -17,6 +17,28 @@ Create two linked records. A CSV, JSON or equivalent is fine.
 
 Assign one of measured, traced, transferred, inferred or unseen to each claim. A traced outline can still have inferred depth. Cover every requested exterior side and roof. For each photo scan left to right, ground to roof and again by gaps and projections. Include small things outside the mass, such as a pair of freestanding lanterns. Give centred items and distinctive street details individual rows. Search each unknown using the feature, side and renovation year. Only estimate after available evidence is exhausted. Mark a partial study as partial.
 
+## Choose the survey
+
+Look for both the newest dense surface (mesh, point cloud) and the current structured building model. The dense one shows levels, stairs and free-standing objects. The structured one gives clean eaves, ridges and footprints. Record capture dates and height systems, and check a patch of bare pavement in each. A label or lowest value on a roof polygon may be the top of a wall below it, so section the geometry before using a number.
+
+For Zürich the [city 2025 mesh](https://data.stadt-zuerich.ch/dataset/geo_3d_mesh_2025_stadt_zuerich) can be read with `scripts/zurich_mesh.py` (needs pyproj, requests, and the [swisstopo height grid](https://cdn.proj.org/ch_swisstopo_chgeo2004_ETRS89_LN02.tif) in the folder given below). Check for a newer edition first.
+
+```sh
+python3 scripts/zurich_mesh.py site.npz --remote --grid-dir ./grids --bounds 2683689 1246636 2683695 1246642
+```
+
+Replace the sample LV95 bounds. It writes LV95/LN02 metres. Move them into the model frame before `survey_diff.py`:
+
+```python
+import numpy as np
+d=np.load('site.npz',allow_pickle=False)
+P=d['xyz']-[E0,N0,H0]                      # recorded local anchor
+c,s=np.cos(a),np.sin(a)                    # a turns the main façade parallel to X
+np.savez('survey.npz',xyz=P@np.array([[c,s,0],[-s,c,0],[0,0,1]]),faces=d['faces'])
+```
+
+Never import scan imagery or vertex colours into the render.
+
 ## Register geometry and cameras
 
 1. Record CRS, horizontal units, vertical datum, survey transformation, local anchor, true north and scale. Keep large geographic coordinates outside Blender. Save the reversible transform. Use one metre per unit, Z up. Retain an unrendered survey wire. Check independent widths, heights, diagonals, grade and roof breaks. Never count the same surveyed length twice as independent evidence.
@@ -25,6 +47,24 @@ Assign one of measured, traced, transferred, inferred or unseen to each claim. A
 4. For setbacks or perspective fit the lens, location and rotation to known corners across several depths. Check vanishing lines, horizon and plumb. A shift-corrected photo may have an off-centre principal point. Compare at least one unused control, preferably a whole unused view. Keep the same world geometry across cameras. If rays disagree, check lens, axis, crop, datum, date and occlusion before moving geometry.
 5. With sufficient overlap, use feature matching and triangulation or photogrammetry to estimate depth. Scale and orient against surveyed controls. Reject moving people, glass reflections, smooth or repetitious matches, speculative points behind obstructions and mixed restoration phases. Use reprojection residuals and a held-out view to reject bad matches. Retopologise useful shapes. Do not use the reconstructed texture.
 6. In Blender store the source as a packed, toggleable camera background at about 35–40% opacity. Name cameras and timeline markers by view ID. Freeze resolution, crop, focal length, shift, pose and clipping. Save render and reference overlays and inspect silhouettes with the full photograph visible. Use shifted perspective for the roof behind a front plane. Do not treat an unmatched inspection angle as registered.
+
+## Read metres off the photographs
+
+Do this for every façade plane before modelling it. It replaces guessing proportions by eye.
+
+1. List the cameras in one JSON as described in `scripts/ortho.py`. Run `ortho.py pose` first. A camera below ground or inside a building is a wrong fit, even with small residuals. Constrain its height and fit again.
+2. Rectify the photograph onto the façade plane and read the grid. Example for a wall at y = 4.6, 24 m wide:
+
+```sh
+python3 scripts/ortho.py plane cameras.json front wall.png --origin -12 4.6 0 --along 1 0 --size 24 20 --ppm 70
+```
+
+3. The grid holds only in that plane. Cornices, columns and statues in front of it read too large. Rectify again at their own depth, or scale about the camera.
+4. Read every level and axis from a second photograph or the survey as well. In one trial a perspective-corrected photo read upper levels about 0.35 m away from two other views. Retouched verticals often stretch height. Prefer the source that agrees with surveyed points.
+5. Test each run for regularity. Equal bays and mirrored halves are strong checks on a reading, but confirm them. Do not impose them.
+6. Locate lamps, statues, poles and stair corners with `ortho.py locate` from two directions. Check the reported miss distance. `onplane` gives a position from one view on known ground, but it is unreliable when the grazing angle is only a few degrees.
+
+Write the results as the schedule: a table of levels, then one of bays per side, then free-standing objects. Give each value its sources and mark single-source values. Model from this table and correct the table, not the mesh.
 
 ## Optional control solver
 

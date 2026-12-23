@@ -8,6 +8,10 @@ Use a fresh output directory and an actual saved model. The helper requires Blen
 blender -b --factory-startup --disable-autoexec /project/model.blend --python-exit-code 1 -P "$PWD/scripts/audit.py" -- /project/checks.json /project/qa
 ```
 
+Without a Blender install use `python3 scripts/with_scene.py /project/model.blend scripts/audit.py /project/checks.json /project/qa`.
+
+**Run it from the first complete blockout, not at the end.** Early on it is the fastest way to find doubled walls, plinths across doors, buried windows and gaps. Read the output with `python3 scripts/findings.py /project/qa`. It groups rows by the pair of parts involved, so thousands of findings usually reduce to a few wrong dimensions. Fix the largest group, rebuild and repeat. Compare the groups between rounds, since totals also grow with detail.
+
 Create checks from the measured opening schedule, independent of the resulting mesh. Give each distinct bay, return, centred detail and previously reported fault a test. This example expects a vertical stone wall facing negative Y. A pane named Pane sits 350 mm behind an aperture one metre wide.
 
 ```json
@@ -29,6 +33,18 @@ Create checks from the measured opening schedule, independent of the resulting m
 - `probes` check the first object on a finite segment. Use its exact object name with an optional distance interval in metres, or `null` for an empty segment. Add paired inside/outside probes around a silhouette, behind a mullion, through a passage, to a lamp socket or across a relief. Place probes on both sides of contact and from behind to catch overshoot. Run custom tests for counts, materials, relief, labelled meshes and measured surface distances. A working test should fail when the target is removed or displaced in a disposable copy.
 - The helper fails on findings or absent probes or openings. Read audit.json even on failure. Match its scene and configuration hashes to the delivered files. A failed command with missing or stale output is unverified. `scan.obstructed` reports opening index, sample ID, object index, polygon, material index and hit XYZ. `lookup.json` decodes indices. Sample thousands 0–4 denote frontal, right, left, up and down. Check every intentional hit against a photograph. Only then add an approved entry such as `{"ray":["W1",1032,"Ironwork","Wrought iron"],"evidence":"F04 crop 2, retained grille"}`. Missing approved hits also fail. Revalidate exceptions when any mask, camera, pose, source or geometry changes.
 
+Take probe positions and distances from the photographs, not from the model. A lamp located from two views, the gap between two columns, the depth of a porch and the opening of a wreath each make a test that can fail.
+
+## Compare with the survey
+
+```sh
+python3 scripts/with_scene.py model.blend scripts/survey_diff.py survey.npz /project/survey 0.25 -18 -1 18 67 1 34
+```
+
+Give the building's own bounds. Open the heat map. A whole form in one colour is a wrong level, setback or roof shape. Thin lines along edges are survey blur. Trees and neighbouring buildings saturate the side views, and glass and deep recesses scan badly, so judge those by the picture and not by p90. Check `model_only` and `survey_only` for missing or invented volumes. Confirm in a photograph before moving geometry. Use the same bounds and step in every round.
+
+If you set levels from this survey, agreement with it is consistency and not proof.
+
 ## Interpret findings and correct them
 
 | Test | What to do |
@@ -41,6 +57,23 @@ Create checks from the measured opening schedule, independent of the resulting m
 | Materials | Check image nodes, node groups, external links, missing data, alternate shaders and engine exports manually too. The script flags image nodes in inspected material slots and the world. Check that procedural variation survives bevels and mesh repair. |
 
 Use these thresholds as a starting inspection profile. Tighten for macro shots. Record any changes and rescan both versions before comparing counts. Keep the settings fixed within a comparison. Zero candidates cannot establish watertightness, physical support, accuracy or freedom from flicker at all scales.
+
+When you leave findings open, say how many groups you inspected, at what positions and what you saw. Call the rest uninspected.
+
+## Look at the pictures
+
+Render each registered view at the photograph's aspect ratio and pair them.
+
+```sh
+python3 scripts/compare.py pair.jpg photo.jpg render.png
+python3 scripts/compare.py crop.jpg photo.jpg render.png --crop 0.55 0.45 1 1
+```
+
+Read a pair in this order: outline against the sky, position of whole parts, rhythm of openings, shadow depth, colour, then small forms. Write down the largest mismatch before looking for small ones. Add free views from the air, along each side at walking height and close to the priority details, because registered photographs share the same blind spots.
+
+## Match the light
+
+For each photograph set the sun from the lit sides, at least one cast shadow edge where visible, and the time of capture if known. Set sky fill from the shaded side and the exposure last. Do not recolour materials to match a photograph. Check one shadow you did not use for fitting. If its edge is off while the others agree, suspect the projection or depth of the part casting it. If a view shows no usable shadow edge, say that its light is estimated.
 
 ## Make the evidence review
 
@@ -55,5 +88,9 @@ Create a JSON array of views. Paths are relative to that manifest. Use local, co
 Run `python3 scripts/review.py views.json review.html`. Test it offline. Confirm each view loads, full source and crop toggle, the divider never hides the reference, traces align and unsolved views have no overlay. Use crop and full source together for centring errors. Avoid huge embedded sets by making separate review files per building and retaining native originals outside the HTML.
 
 For registered comparisons run `python3 scripts/measure.py views.json > scores.json` with NumPy and OpenCV. It rasterises frozen contours at width 1120, preserves aspect ratio, retains points within 3 px of a reference contrast edge and measures distance to the closest render edge. It flags lower match or higher median or p90. Review each flag against the actual pixels. If the tools are unavailable, keep the manual overlay check and disclose the missing measurements. Report sample count, share within 5 px, median and p90 per view. Compare regressions by eye. Incidental texture, shadows and denser decoration can inflate scores. Supplement with held-out controls, silhouettes, counts, physical dimensions and depth tests. Never turn this into an overall percentage of twin accuracy.
+
+Before delivery open the photograph you set aside in step 2, render its view and report the result, good or bad. If none was set aside, say that accuracy was not independently tested.
+
+Long builds get interrupted. Write each render and check to disk as it finishes, keep the scene hash beside it, and confirm the hash before reusing a result.
 
 Deliver the editable master, requested exports, source catalogue, evidence-to-feature inventory, calibration and traces, configuration, versioned scripts or sculpt sources, hashes, QA, review and known gaps. Check a fresh copy without original absolute paths. Reopen, render and verify dependencies. For interactive use test the requested engine, scale, normals, collisions, handedness, clipping, glass and materials after conversion. If something remains blocked, name the exact absent view or measurement and its consequence.
